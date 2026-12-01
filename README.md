@@ -4,6 +4,8 @@ See where your workspaces are. Plain numbers are grouped by screen in the bar:
 `1 2 3   4 5 6`. They use Omarchy's normal size and spacing, with a small gap
 between monitors. Click any number to focus it on its actual screen.
 
+![The grouped workspace numbers in the bar, with a right-click opening the hyprmoncfg panel's Workspaces planner, on a fictional desk of three displays](preview.png)
+
 With hyprmoncfg's **Per display** workspace strategy, the bar looks and works
 like Omarchy's own workspace widget, fed by hyprmoncfg. Each screen's bar shows
 only that screen's workspaces, numbered `1 2 3` with slot ten as `0`: the first
@@ -15,6 +17,8 @@ scrolling, up and down or sideways, moves along the screen's own row. hyprmoncfg
 each screen owns, so this also works on Omarchy before 4.5, where hyprmoncfg
 runs per display workspaces itself. Right-click still opens the workspace
 planner.
+
+![The grouped numbers enlarged in four themes, with fictional workspaces: 2 focused, 5 urgent, and 3, 6 and 9 empty](preview-bar.png)
 
 In the grouped view the focused workspace has a small underline, or, with
 `"accentFocused": true` in the widget's `shell.json` entry, its number in the
@@ -128,5 +132,13 @@ running until it reconnects, and a character split between two reads is
 repaired with a fresh snapshot. It also checks that a probe printing more than
 its limit is stopped at once. The setup helper's tests check the same limit on
 `omarchy plugin list`.
+
+`scripts/render-preview.py` renders `preview.png` and `preview-bar.png` from
+the real widget and service on a made-up desktop, fed by a fake Hyprland IPC
+and a fake hyprmoncfg daemon with fictional displays and workspaces. The
+planner in `preview.png` is the hyprmoncfg panel, loaded from a checkout of
+[omarchy-hyprmoncfg](https://github.com/crmne/omarchy-hyprmoncfg) beside this
+one (or `--panel DIR`), whose preview fixture also serves the daemon. It needs
+a Wayland session, since the desktop is a layer-shell surface for a few seconds.
 
 MIT licensed. Uses Omarchy's standard UI components and theme.
