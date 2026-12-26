@@ -11,7 +11,7 @@ FileUtils.mkdir_p(cache)
 Dir.mktmpdir('r-', cache) do |stage|
   runtime = File.join(stage, 'rt')
   FileUtils.mkdir_p(runtime, mode: 0700)
-  FileUtils.cp(File.join(root, 'WorkspaceService.qml'), stage)
+  %w[WorkspaceService.qml Bridge.js].each { |name| FileUtils.cp(File.join(root, name), stage) }
   File.write(File.join(stage, 'shell.qml'), <<~QML)
     import QtQuick
     import Quickshell

@@ -12,9 +12,11 @@ import "PanelSetup.js" as Setup
 BarWidget {
   id: root
   moduleName: "crmne.hyprmoncfg-workspaces"
-  readonly property var service: {
-    var shell = root.bar ? root.bar.shell : null
-    return shell && typeof shell.serviceFor === "function" ? shell.serviceFor(root.moduleName) : null
+  readonly property var service: serviceLookup.service
+  ServiceLookup {
+    id: serviceLookup
+    shell: root.bar ? root.bar.shell : null
+    moduleName: root.moduleName
   }
   readonly property var document: root.service ? root.service.document : ({})
   readonly property bool planAvailable: root.service && root.service.ready && Array.isArray(root.document.workspace_plan)

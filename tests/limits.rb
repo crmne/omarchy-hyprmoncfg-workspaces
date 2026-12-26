@@ -18,7 +18,7 @@ status = ->(id, extra = {}) { JSON.generate({type: 'response', protocol_version:
 Dir.mktmpdir('l-', cache) do |stage|
   runtime = File.join(stage, 'rt')
   FileUtils.mkdir_p(runtime, mode: 0o700)
-  %w[WorkspaceService.qml LimitedProcess.qml].each { |name| FileUtils.cp(File.join(root, name), stage) }
+  %w[WorkspaceService.qml Bridge.js LimitedProcess.qml].each { |name| FileUtils.cp(File.join(root, name), stage) }
   File.write(File.join(stage, 'shell.qml'), <<~QML)
     import QtQuick
     import Quickshell

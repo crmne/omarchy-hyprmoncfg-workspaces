@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "Bridge.js" as Bridge
 
 // One read-only subscription for all bars. Workspace actions go to Hyprland.
 Item {
@@ -79,6 +80,9 @@ Item {
       } else if (response) root.repairing = false
     } catch (_) { /* Ignore malformed messages; a later status repairs the view. */ }
   }
+
+  Component.onCompleted: Bridge.publish(root)
+  Component.onDestruction: Bridge.clear(root)
 
   Socket {
     id: socket
